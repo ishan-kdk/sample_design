@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #FAFAFA;
+    --foreground: #18181B;
+    --navy-50: #E8EBEF;
+    --navy-100: #D1D9E3;
+    --navy-200: #A3B3C7;
+    --navy-300: #758DAB;
+    --navy-400: #47678F;
+    --navy-500: #2C3E50;
+    --navy-600: #243343;
+    --navy-700: #1D2836;
+    --navy-800: #151E2A;
+    --navy-900: #0E131D;
+    --coral-50: #FFF0ED;
+    --coral-100: #FFE1DB;
+    --coral-200: #FFC3B7;
+    --coral-300: #FFA593;
+    --coral-400: #FF876F;
+    --coral-500: #FF6F61;
+    --coral-600: #E85D50;
+    --coral-700: #CC4B40;
+    --coral-800: #B33A30;
+    --coral-900: #992A24;
+    --sand-50: #FDFCFA;
+    --sand-100: #FAF4ED;
+    --sand-200: #F4E3D7;
+    --sand-300: #EED2C0;
+    --sand-400: #E8C1A9;
+    --sand-500: #E2B092;
+    --sand-600: #D69974;
+    --sand-700: #C5825A;
+    --sand-800: #B06B48;
+    --sand-900: #995639;
+    --off-white: #FAFAFA;
+  }
+
+  * {
+    @apply border-zinc-200;
+  }
+
+  body {
+    @apply bg-off-white text-zinc-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-coral-500 ring-offset-2;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-300 rounded-full hover:bg-zinc-400;
+  }
+
+  ::-webkit-scrollbar-corner {
+    @apply bg-transparent;
+  }
+}
+
+@layer components {
+  /* Button variants */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-coral-500 rounded-xl transition-all hover:bg-coral-600 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-zinc-700 bg-white border border-zinc-200 rounded-xl transition-all hover:bg-zinc-50 hover:border-zinc-300 focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-zinc-600 rounded-lg transition-colors hover:text-zinc-900 hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Input styles */
+  .input-base {
+    @apply w-full px-4 py-3 text-zinc-900 bg-white border border-zinc-200 rounded-xl transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:border-transparent disabled:bg-zinc-50 disabled:text-zinc-400 disabled:cursor-not-allowed;
+  }
+
+  .input-error {
+    @apply border-coral-500 focus:ring-coral-500;
+  }
+
+  /* Card styles */
+  .card-base {
+    @apply bg-white rounded-2xl border border-zinc-200 shadow-soft transition-shadow hover:shadow-lg;
+  }
+
+  .card-interactive {
+    @apply card-base cursor-pointer transition-transform hover:-translate-y-1;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-coral-50 text-coral-700;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-50 text-emerald-700;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-50 text-amber-700;
+  }
+
+  .badge-neutral {
+    @apply badge bg-zinc-100 text-zinc-700;
+  }
+
+  /* Size selector button */
+  .size-button {
+    @apply min-w-[48px] px-4 py-2.5 text-sm font-medium rounded-xl border-2 transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2;
+  }
+
+  .size-button-selected {
+    @apply size-button border-navy-900 bg-navy-900 text-white;
+  }
+
+  .size-button-unselected {
+    @apply size-button border-zinc-200 text-zinc-700 hover:border-zinc-400 hover:bg-zinc-50;
+  }
+
+  /* Segmented control */
+  .segmented-control {
+    @apply inline-flex items-center p-1 bg-zinc-100 rounded-xl;
+  }
+
+  .segmented-option {
+    @apply px-4 py-2 text-sm font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500;
+  }
+
+  .segmented-option-selected {
+    @apply segmented-option bg-white text-navy-900 shadow-sm;
+  }
+
+  .segmented-option-unselected {
+    @apply segmented-option text-zinc-500 hover:text-zinc-700;
+  }
+
+  /* Step indicator */
+  .step-indicator {
+    @apply flex items-center justify-between;
+  }
+
+  .step-circle {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all;
+  }
+
+  .step-circle-active {
+    @apply step-circle bg-coral-500 text-white;
+  }
+
+  .step-circle-completed {
+    @apply step-circle bg-emerald-500 text-white;
+  }
+
+  .step-circle-pending {
+    @apply step-circle bg-zinc-200 text-zinc-500;
+  }
+
+  .step-line {
+    @apply hidden md:block w-16 h-1 mx-2 rounded transition-colors;
+  }
+
+  .step-line-completed {
+    @apply step-line bg-emerald-500;
+  }
+
+  .step-line-pending {
+    @apply step-line bg-zinc-200;
+  }
+
+  /* Drawer animation */
+  .drawer-enter {
+    @apply animate-slide-in-right;
+  }
+
+  .drawer-exit {
+    @apply animate-slide-out-right;
+  }
+
+  .backdrop-enter {
+    @apply animate-fade-in;
+  }
+
+  .backdrop-exit {
+    @apply animate-fade-out;
+  }
+}
+
+@layer utilities {
+  /* Text clamp utilities */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Animation helpers */
+  .animate-in {
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+
+  .animate-out {
+    animation: fadeOut 0.15s ease-in forwards;
+  }
+}
