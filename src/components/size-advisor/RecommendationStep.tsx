@@ -24,7 +24,7 @@ interface RecommendationStepProps {
   selectedSize: string | null;
   fitAssessment: FitAssessment;
   allScores: Array<{ size: string; score: number; label: string }>;
-  product: { id: string; name: string; price: number; category: string } | null;
+  product: { id: string; name: string; price: number; category: string; image?: string } | null;
   setSelectedSize: (size: string) => void;
   prevStep: () => void;
   close: () => void;
@@ -87,7 +87,7 @@ export function RecommendationStep({
       size: selectedSize,
       price: product.price,
       quantity: 1,
-      category: product.category,
+      image: product.image || "",
     });
     setAddedToCart(true);
     setTimeout(() => {
@@ -137,7 +137,7 @@ export function RecommendationStep({
               stroke="#FF6F61"
               strokeWidth="8"
               strokeDasharray="439.8"
-              strokeDashoffset={`${439.8 * (1 - (recommendedFit?.fit === "regular" ? 1 : 0.7))}`}
+              strokeDashoffset={`${439.8 * (1 - (recommendedFit && recommendedFit.fit === "regular" ? 1 : 0.7))}`}
               strokeLinecap="round"
               className="transition-all duration-1000"
               style={{ transform: "rotate(-90deg)", transformOrigin: "80px 80px" }}
@@ -292,7 +292,7 @@ export function RecommendationStep({
 
       {/* Explanation */}
       <div className="bg-sand-50 border border-sand-200 rounded-xl p-4">
-        <p className="text-sm text-zinc-700">{recommendedFit?.note || "Based on your measurements and body shape, this size provides the best overall fit."}</p>
+        <p className="text-sm text-zinc-700">{recommendedFit && typeof recommendedFit === "object" && "note" in recommendedFit ? recommendedFit.note : "Based on your measurements and body shape, this size provides the best overall fit."}</p>
       </div>
 
       {/* Estimated vs Garment Measurements */}
